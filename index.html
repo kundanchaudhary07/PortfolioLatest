@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kundan Kumar Chaudhary · Software Developer</title>
+<title>Kundan Kumar Chaudhary · Cloud &amp; DevOps Engineer</title>
+<meta name="description" content="Kundan Kumar Chaudhary's cloud and DevOps portfolio: AWS, cloud security, deployment risk analysis, containers, infrastructure as code, and CI/CD.">
+<meta name="theme-color" content="#060608">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -49,7 +51,7 @@ body:has(a:hover) #cur-outer,body:has(button:hover) #cur-outer{width:50px;height
 #intro-fill{height:1px;width:0;background:#55556a}
 #intro-foot{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.58rem;color:#333340;letter-spacing:.1em}
 #intro-pct{color:#6e6e88}
-#skip{position:absolute;bottom:1.8rem;right:2rem;font-family:var(--mono);font-size:.56rem;color:#2c2c3a;cursor:pointer;letter-spacing:.12em;transition:color .2s}
+#skip{position:absolute;bottom:1.8rem;right:2rem;font-family:var(--mono);font-size:.56rem;color:#2c2c3a;cursor:pointer;letter-spacing:.12em;transition:color .2s;background:none;border:0}
 #skip:hover{color:#6e6e88}
 
 /* ── MAIN ── */
@@ -63,7 +65,7 @@ nav{
   border-bottom:1px solid var(--bdr);
 }
 .nav-inner{
-  max-width:1240px;margin:0 auto;
+  max-width:1240px;margin:0 auto;position:relative;
   display:flex;align-items:center;justify-content:space-between;
   padding:1.1rem 2rem;
 }
@@ -81,6 +83,25 @@ nav{
   transition:transform .2s,opacity .2s;
 }
 .nav-cv:hover{transform:scale(1.04);opacity:.9}
+.nav-toggle{
+  display:none;align-items:center;justify-content:center;
+  width:42px;height:42px;padding:0;
+  border:1px solid var(--bdr2);border-radius:8px;
+  background:transparent;color:var(--w);cursor:pointer;
+}
+.nav-toggle-icon,.nav-toggle-icon::before,.nav-toggle-icon::after{
+  display:block;width:18px;height:1px;background:currentColor;position:relative;
+  transition:transform .2s,top .2s;
+}
+.nav-toggle-icon::before,.nav-toggle-icon::after{content:'';position:absolute;left:0}
+.nav-toggle-icon::before{top:-6px}
+.nav-toggle-icon::after{top:6px}
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon{background:transparent}
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::before{top:0;transform:rotate(45deg)}
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::after{top:0;transform:rotate(-45deg)}
+.nav-toggle:focus-visible,.nav-cv:focus-visible,.nav-links a:focus-visible,#skip:focus-visible{
+  outline:2px solid var(--w);outline-offset:4px;
+}
 
 /* ── HERO ── */
 .hero{
@@ -402,6 +423,18 @@ nav{
 .ql-link:hover{color:var(--w)}
 .ql-link span{font-family:var(--mono);font-size:.65rem;color:var(--g4)}
 
+/* ── ACTIVITY ── */
+.activity-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;margin-top:2rem}
+.activity-card{background:var(--bg2);padding:1.5rem;border:1px solid var(--bdr);border-radius:12px;overflow:hidden}
+.activity-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.2rem}
+.activity-title{font-family:var(--mono);font-size:.82rem;color:var(--g2)}
+.activity-profile{font-family:var(--mono);font-size:.62rem;color:var(--g3);text-decoration:none;letter-spacing:.04em}
+.activity-profile:hover{color:var(--w)}
+.activity-chart{overflow-x:auto}
+.activity-chart img{display:block;width:100%;height:auto}
+.activity-chart.github img{min-width:720px}
+.activity-chart.leetcode img{max-width:100%;margin:0 auto}
+
 /* ── CONTACT ── */
 .contact-section{min-height:65vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
 .contact-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 50% 50%,rgba(224,82,82,.05),transparent 70%);pointer-events:none}
@@ -427,12 +460,33 @@ footer{padding:1.6rem 2rem;background:var(--bg2);border-top:1px solid var(--bdr)
   .ri{grid-template-columns:1fr}
   .ri-l{border-right:none;border-bottom:1px solid var(--bdr);flex-direction:row;align-items:center;gap:1rem;padding:1.2rem 1.5rem}
   .section{padding:5rem 1.5rem}
-  nav .nav-links{display:none}
+  .nav-toggle{display:inline-flex}
+  .nav-inner{gap:1rem}
+  nav .nav-links{
+    display:none;position:absolute;top:calc(100% + .6rem);left:1.5rem;right:1.5rem;
+    flex-direction:column;gap:0;padding:.5rem;
+    background:rgba(14,14,18,.98);border:1px solid var(--bdr2);border-radius:12px;
+    box-shadow:0 16px 40px rgba(0,0,0,.4);max-height:calc(100vh - 100px);overflow-y:auto;
+  }
+  nav.nav-open .nav-links{display:flex}
+  .nav-links a{display:block;padding:.8rem 1rem}
+  .nav-links a.active::after{bottom:.45rem;left:1rem;width:calc(100% - 2rem)}
+  .nav-toggle{margin-left:auto}
 }
 @media(max-width:600px){
   .sk-grid,.pj-grid{grid-template-columns:1fr}
   .stats-strip{grid-template-columns:repeat(2,1fr)}
   .h-stats{gap:1.5rem}
+  .nav-inner{padding:.8rem 1rem}
+  nav .nav-links{left:1rem;right:1rem}
+}
+@media(hover:none),(pointer:coarse){
+  body{cursor:auto}
+  #cur,#cur-outer{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
@@ -445,7 +499,7 @@ footer{padding:1.6rem 2rem;background:var(--bg2);border-top:1px solid var(--bdr)
     <div id="intro-track"><div id="intro-fill"></div></div>
     <div id="intro-foot"><span id="intro-msg"></span><span id="intro-pct">0%</span></div>
   </div>
-  <div id="skip" onclick="skipIntro()">skip ↗</div>
+  <button id="skip" type="button" onclick="skipIntro()">Skip intro ↗</button>
 </div>
 
 <div id="cur"><div id="cur-inner"></div></div>
@@ -454,18 +508,22 @@ footer{padding:1.6rem 2rem;background:var(--bg2);border-top:1px solid var(--bdr)
 <div id="main">
 
 <!-- NAV -->
-<nav>
+<nav aria-label="Primary navigation">
   <div class="nav-inner">
     <a href="#home" class="nav-logo">KD.</a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-links">
       <li><a href="#about" class="nav-link">About</a></li>
       <li><a href="#skills" class="nav-link">Skills</a></li>
       <li><a href="#experience" class="nav-link">Training</a></li>
       <li><a href="#projects" class="nav-link">Projects</a></li>
       <li><a href="#journey" class="nav-link">Education</a></li>
       <li><a href="#creds" class="nav-link">Credentials</a></li>
+      <li><a href="#activity" class="nav-link">Activity</a></li>
       <li><a href="#contact" class="nav-link">Contact</a></li>
     </ul>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="nav-links" aria-expanded="false">
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+    </button>
     <a href="./Kundan_Kumar_Chaudhary_CV.pdf" class="nav-cv" download>Download CV</a>
   </div>
 </nav>
@@ -474,20 +532,20 @@ footer{padding:1.6rem 2rem;background:var(--bg2);border-top:1px solid var(--bdr)
 <section class="hero" id="home">
   <div class="hero-wrap">
     <div class="hero-left">
-      <div class="h-tagline"><span class="h-tagline-dot"></span>Computer Science Undergraduate</div>
+      <div class="h-tagline"><span class="h-tagline-dot"></span>Cloud &amp; DevOps Engineer · CSE Undergraduate</div>
       <h1 class="h-name">Kundan</h1>
       <p class="h-bio">
-        <strong>Computer Science and Engineering undergraduate at LPU.</strong> I build full-stack and cloud security projects, combining software development with AWS, DevOps, and problem-solving.
+        <strong>Cloud and DevOps-focused Computer Science undergraduate at LPU.</strong> I build secure cloud platforms and deployment tooling with AWS, Docker, Kubernetes, Terraform, and CI/CD, backed by full-stack development experience.
       </p>
       <div class="h-btns">
         <a href="#projects" class="btn-p">View Projects</a>
         <a href="#contact" class="btn-s">Get in Touch</a>
       </div>
       <div class="h-stats">
+        <div class="hs"><div class="hs-v">AWS</div><div class="hs-l">Solutions Architect</div></div>
+        <div class="hs"><div class="hs-v">2</div><div class="hs-l">Cloud Projects</div></div>
         <div class="hs"><div class="hs-v">8.91</div><div class="hs-l">CGPA · LPU</div></div>
         <div class="hs"><div class="hs-v">700+</div><div class="hs-l">Problems Solved</div></div>
-        <div class="hs"><div class="hs-v">AWS</div><div class="hs-l">Solutions Architect</div></div>
-        <div class="hs"><div class="hs-v">4</div><div class="hs-l">Featured Projects</div></div>
       </div>
     </div>
     <div class="hero-visual">
@@ -509,18 +567,18 @@ footer{padding:1.6rem 2rem;background:var(--bg2);border-top:1px solid var(--bdr)
 <!-- MARQUEE -->
 <div class="marquee-wrap">
   <div class="mq">
-    <span>Software Development</span><span class="mq-dot">·</span><span>React.js</span><span class="mq-dot">·</span><span>Node.js</span><span class="mq-dot">·</span><span>Express.js</span><span class="mq-dot">·</span><span>MongoDB</span><span class="mq-dot">·</span><span>PostgreSQL</span><span class="mq-dot">·</span><span>AWS</span><span class="mq-dot">·</span><span>Docker</span><span class="mq-dot">·</span><span>Kubernetes</span><span class="mq-dot">·</span><span>Terraform</span><span class="mq-dot">·</span><span>C++</span><span class="mq-dot">·</span><span>Python</span><span class="mq-dot">·</span><span>Data Structures</span><span class="mq-dot">·</span>
-    <span>Software Development</span><span class="mq-dot">·</span><span>React.js</span><span class="mq-dot">·</span><span>Node.js</span><span class="mq-dot">·</span><span>Express.js</span><span class="mq-dot">·</span><span>MongoDB</span><span class="mq-dot">·</span><span>PostgreSQL</span><span class="mq-dot">·</span><span>AWS</span><span class="mq-dot">·</span><span>Docker</span><span class="mq-dot">·</span><span>Kubernetes</span><span class="mq-dot">·</span><span>Terraform</span><span class="mq-dot">·</span><span>C++</span><span class="mq-dot">·</span><span>Python</span><span class="mq-dot">·</span><span>Data Structures</span><span class="mq-dot">·</span>
+    <span>AWS</span><span class="mq-dot">·</span><span>Docker</span><span class="mq-dot">·</span><span>Kubernetes</span><span class="mq-dot">·</span><span>Terraform</span><span class="mq-dot">·</span><span>Jenkins</span><span class="mq-dot">·</span><span>Ansible</span><span class="mq-dot">·</span><span>Prometheus</span><span class="mq-dot">·</span><span>Grafana</span><span class="mq-dot">·</span><span>Linux</span><span class="mq-dot">·</span><span>CI/CD</span><span class="mq-dot">·</span><span>Python</span><span class="mq-dot">·</span><span>Git</span><span class="mq-dot">·</span><span>React.js</span><span class="mq-dot">·</span><span>Node.js</span><span class="mq-dot">·</span>
+    <span>AWS</span><span class="mq-dot">·</span><span>Docker</span><span class="mq-dot">·</span><span>Kubernetes</span><span class="mq-dot">·</span><span>Terraform</span><span class="mq-dot">·</span><span>Jenkins</span><span class="mq-dot">·</span><span>Ansible</span><span class="mq-dot">·</span><span>Prometheus</span><span class="mq-dot">·</span><span>Grafana</span><span class="mq-dot">·</span><span>Linux</span><span class="mq-dot">·</span><span>CI/CD</span><span class="mq-dot">·</span><span>Python</span><span class="mq-dot">·</span><span>Git</span><span class="mq-dot">·</span><span>React.js</span><span class="mq-dot">·</span><span>Node.js</span><span class="mq-dot">·</span>
   </div>
 </div>
 
 <!-- STATS STRIP -->
 <div class="stats-strip">
+  <div class="stat-cell rv"><div class="stat-n">AWS</div><div class="stat-l">Certified Solutions Architect</div></div>
+  <div class="stat-cell rv"><div class="stat-n">2</div><div class="stat-l">Cloud &amp; DevOps Projects</div></div>
+  <div class="stat-cell rv"><div class="stat-n">4</div><div class="stat-l">Featured Projects</div></div>
   <div class="stat-cell rv"><div class="stat-n" data-count="891" data-dec="true">0</div><div class="stat-l">CGPA at LPU</div></div>
   <div class="stat-cell rv"><div class="stat-n" data-count="700" data-suffix="+">0</div><div class="stat-l">Problems Solved</div></div>
-  <div class="stat-cell rv"><div class="stat-n">4</div><div class="stat-l">Featured Projects</div></div>
-  <div class="stat-cell rv"><div class="stat-n">AWS</div><div class="stat-l">Certified Solutions Architect</div></div>
-  <div class="stat-cell rv"><div class="stat-n">SIH</div><div class="stat-l">Internal Selection Qualifier</div></div>
 </div>
 
 <!-- ABOUT -->
@@ -529,14 +587,14 @@ footer{padding:1.6rem 2rem;background:var(--bg2);border-top:1px solid var(--bdr)
     <div class="sec-head rv">
       <span class="sec-eyebrow">01 · Who I am</span>
       <h2 class="sec-title">About Me</h2>
-      <p class="sec-sub">Computer Science and Engineering undergraduate at Lovely Professional University.</p>
+      <p class="sec-sub">Cloud and DevOps-focused Computer Science and Engineering undergraduate at Lovely Professional University.</p>
     </div>
     <div class="about-grid">
       <div class="rv">
         <div class="about-card">
           <div class="ac-avatar">👨‍💻</div>
           <div class="ac-name">Kundan Kumar Chaudhary</div>
-          <div class="ac-role">// Computer Science Undergraduate</div>
+          <div class="ac-role">// Cloud &amp; DevOps Engineer</div>
           <div class="ac-row">📍 <strong>Lovely Professional University · Punjab</strong></div>
           <div class="ac-row">🎓 <strong>B.Tech CSE · 2024–Present</strong></div>
           <div class="ac-row">☁️ <strong>AWS Certified Solutions Architect – Associate</strong></div>
@@ -563,10 +621,10 @@ footer{padding:1.6rem 2rem;background:var(--bg2);border-top:1px solid var(--bdr)
         </div>
       </div>
       <div class="about-text rv">
-        <p>Hey, I'm <strong>Kundan Kumar Chaudhary</strong> — a Computer Science and Engineering undergraduate at Lovely Professional University with a CGPA of <strong>8.91</strong>.</p>
-        <p>I enjoy building practical software, from <strong>AI-assisted examination workflows</strong> to <strong>AWS cloud security monitoring</strong>. My projects bring together full-stack development, cloud platforms, and automation.</p>
-        <p>My toolkit includes <strong>React, Node.js, Express, MongoDB, PostgreSQL, AWS, Docker, Kubernetes, and Terraform</strong>. I have solved <strong>700+ problems</strong> across LeetCode, HackerRank, and GeeksforGeeks.</p>
-        <p>I qualified for the internal selection round of the <strong>Smart India Hackathon</strong> at LPU and am continuing to grow as a software developer.</p>
+        <p>Hey, I'm <strong>Kundan Kumar Chaudhary</strong> — a Computer Science and Engineering undergraduate at Lovely Professional University with a CGPA of <strong>8.91</strong>, focused on cloud infrastructure and DevOps.</p>
+        <p>I build and explore <strong>AWS cloud security, deployment risk analysis, containerization, and infrastructure automation</strong>. My projects include CloudSentry for monitoring exposed AWS resources and InfraFlow for analyzing deployment risk.</p>
+        <p>My cloud and DevOps toolkit includes <strong>AWS, Docker, Kubernetes, Terraform, Jenkins, Ansible, Prometheus, Grafana, Linux, and CI/CD</strong>, alongside Python and full-stack development skills.</p>
+        <p>I also build AI-assisted applications such as Exam Logix and RELIC, and qualified for the internal selection round of the <strong>Smart India Hackathon</strong> at LPU.</p>
       </div>
     </div>
   </div>
@@ -578,15 +636,15 @@ footer{padding:1.6rem 2rem;background:var(--bg2);border-top:1px solid var(--bdr)
     <div class="sec-head rv">
       <span class="sec-eyebrow">02 · What I know</span>
       <h2 class="sec-title">Tech Stack</h2>
-      <p class="sec-sub">Languages, frameworks, and tools I use to build systems.</p>
+      <p class="sec-sub">Cloud platforms, infrastructure automation, and the software tools around them.</p>
     </div>
     <div class="sk-grid">
-      <div class="sk rv"><div class="sk-n">01</div><div class="sk-name">Languages</div><div class="sk-desc">Programming languages for application development, scripting, and problem-solving.</div><div class="tags"><span class="tg h">C++</span><span class="tg h">Java</span><span class="tg">Python</span><span class="tg">JavaScript</span><span class="tg">C</span></div></div>
-      <div class="sk rv"><div class="sk-n">02</div><div class="sk-name">Frontend</div><div class="sk-desc">Building responsive web interfaces and cross-platform mobile experiences.</div><div class="tags"><span class="tg h">React.js</span><span class="tg h">React Native</span><span class="tg">HTML</span><span class="tg">CSS</span></div></div>
-      <div class="sk rv"><div class="sk-n">03</div><div class="sk-name">Backend</div><div class="sk-desc">Developing server-side applications and integrating RESTful services.</div><div class="tags"><span class="tg h">Node.js</span><span class="tg h">Express.js</span><span class="tg">REST APIs</span></div></div>
-      <div class="sk rv"><div class="sk-n">04</div><div class="sk-name">Databases</div><div class="sk-desc">Working with document and relational databases for application data.</div><div class="tags"><span class="tg h">MongoDB</span><span class="tg h">PostgreSQL</span></div></div>
-      <div class="sk rv"><div class="sk-n">05</div><div class="sk-name">Cloud & DevOps</div><div class="sk-desc">Cloud infrastructure, containerization, infrastructure as code, monitoring, and CI/CD.</div><div class="tags"><span class="tg h">AWS</span><span class="tg h">Docker</span><span class="tg">Kubernetes</span><span class="tg">Terraform</span><span class="tg">Jenkins</span><span class="tg">Ansible</span><span class="tg">Prometheus</span><span class="tg">Grafana</span><span class="tg">Linux</span><span class="tg">CI/CD</span></div></div>
-      <div class="sk rv"><div class="sk-n">06</div><div class="sk-name">Tools & Core CS</div><div class="sk-desc">Deployment and collaboration tools alongside foundational computer science subjects.</div><div class="tags"><span class="tg h">Git</span><span class="tg">GitHub</span><span class="tg">Render</span><span class="tg">Vercel</span><span class="tg">Supabase</span><span class="tg">DSA</span><span class="tg">OOP</span><span class="tg">OS</span><span class="tg">DBMS</span><span class="tg">Networks</span></div></div>
+      <div class="sk rv"><div class="sk-n">01</div><div class="sk-name">Cloud & DevOps</div><div class="sk-desc">Building and operating cloud infrastructure with containers, infrastructure as code, CI/CD, and observability tools.</div><div class="tags"><span class="tg h">AWS</span><span class="tg h">Docker</span><span class="tg">Kubernetes</span><span class="tg">Terraform</span><span class="tg">Jenkins</span><span class="tg">Ansible</span><span class="tg">Prometheus</span><span class="tg">Grafana</span><span class="tg">Linux</span><span class="tg">CI/CD</span></div></div>
+      <div class="sk rv"><div class="sk-n">02</div><div class="sk-name">Languages</div><div class="sk-desc">Programming languages for cloud tooling, application development, and problem-solving.</div><div class="tags"><span class="tg h">Python</span><span class="tg h">C++</span><span class="tg">Java</span><span class="tg">JavaScript</span><span class="tg">C</span></div></div>
+      <div class="sk rv"><div class="sk-n">03</div><div class="sk-name">Tools & Core CS</div><div class="sk-desc">Version control, deployment platforms, and foundational computer science subjects.</div><div class="tags"><span class="tg h">Git</span><span class="tg">GitHub</span><span class="tg">Render</span><span class="tg">Vercel</span><span class="tg">Supabase</span><span class="tg">DSA</span><span class="tg">OOP</span><span class="tg">OS</span><span class="tg">DBMS</span><span class="tg">Networks</span></div></div>
+      <div class="sk rv"><div class="sk-n">04</div><div class="sk-name">Backend</div><div class="sk-desc">Developing server-side applications and integrating RESTful services.</div><div class="tags"><span class="tg h">Node.js</span><span class="tg h">Express.js</span><span class="tg">REST APIs</span></div></div>
+      <div class="sk rv"><div class="sk-n">05</div><div class="sk-name">Databases</div><div class="sk-desc">Working with document and relational databases for application data.</div><div class="tags"><span class="tg h">MongoDB</span><span class="tg h">PostgreSQL</span></div></div>
+      <div class="sk rv"><div class="sk-n">06</div><div class="sk-name">Frontend</div><div class="sk-desc">Building responsive web interfaces and cross-platform mobile experiences.</div><div class="tags"><span class="tg h">React.js</span><span class="tg h">React Native</span><span class="tg">HTML</span><span class="tg">CSS</span></div></div>
     </div>
   </div>
 </section>
@@ -628,12 +686,12 @@ footer{padding:1.6rem 2rem;background:var(--bg2);border-top:1px solid var(--bdr)
     <div class="sec-head rv">
       <span class="sec-eyebrow">04 · What I've built</span>
       <h2 class="sec-title">Projects</h2>
-      <p class="sec-sub">Selected projects from my software, AI, and cloud security work.</p>
+      <p class="sec-sub">Cloud security and deployment reliability first, supported by full-stack and AI projects.</p>
     </div>
     <div class="pj-grid">
       <div class="pj rv"><div class="pj-n">001</div><div class="pj-title">CloudSentry</div><div class="pj-sub">AWS Cloud Security &amp; Exposure Monitoring</div><div class="pj-desc">Cloud security platform that detects publicly exposed AWS resources and flags security misconfigurations. Uses Boto3 to assess EC2, RDS, and security group configurations, and provides an interactive dashboard with Google OAuth.</div><div class="pj-stk"><span class="st h">AWS</span><span class="st">Boto3</span><span class="st">Docker</span><span class="st">Kubernetes</span><span class="st">Terraform</span><span class="st">Jenkins</span><span class="st">Ansible</span><span class="st">Prometheus</span><span class="st">Grafana</span><span class="st">Linux</span></div><a href="https://github.com/kundanchaudhary07/CloudSentry" target="_blank" rel="noopener noreferrer" class="pj-link">GitHub ↗</a></div>
-      <div class="pj rv"><div class="pj-n">002</div><div class="pj-title">Exam Logix</div><div class="pj-sub">Intelligent Examination &amp; Proctoring Platform</div><div class="pj-desc">AI-powered examination workflow that generates up to 200 syllabus-based MCQs in five minutes, with faculty approval, automated scoring, role-based access, and camera-based proctoring.</div><div class="pj-stk"><span class="st h">React</span><span class="st">TypeScript</span><span class="st">Vite</span><span class="st">Node.js</span><span class="st">Express</span><span class="st">MongoDB Atlas</span><span class="st">GroqAI</span><span class="st">Socket.IO</span></div><a href="https://github.com/kundanchaudhary07/Exam-Logix" target="_blank" rel="noopener noreferrer" class="pj-link">GitHub ↗</a></div>
-      <div class="pj rv"><div class="pj-n">003</div><div class="pj-title">InfraFlow</div><div class="pj-sub">AI-Assisted Deployment Risk Analysis</div><div class="pj-desc">Cloud-native deployment-risk platform that analyzes Git changes and runtime telemetry, extracts risk features, and uses an XGBoost model to estimate deployment failure probability through a FastAPI service.</div><div class="pj-stk"><span class="st h">Python</span><span class="st">FastAPI</span><span class="st">XGBoost</span><span class="st">scikit-learn</span><span class="st">Pydantic</span><span class="st">Docker</span></div><a href="https://github.com/kundanchaudhary07/InfraFlow" target="_blank" rel="noopener noreferrer" class="pj-link">GitHub ↗</a></div>
+      <div class="pj rv"><div class="pj-n">002</div><div class="pj-title">InfraFlow</div><div class="pj-sub">AI-Assisted Deployment Risk Analysis</div><div class="pj-desc">Cloud-native deployment-risk platform that analyzes Git changes and runtime telemetry, extracts risk features, and uses an XGBoost model to estimate deployment failure probability through a FastAPI service.</div><div class="pj-stk"><span class="st h">Python</span><span class="st">FastAPI</span><span class="st">XGBoost</span><span class="st">scikit-learn</span><span class="st">Pydantic</span><span class="st">Docker</span></div><a href="https://github.com/kundanchaudhary07/InfraFlow" target="_blank" rel="noopener noreferrer" class="pj-link">GitHub ↗</a></div>
+      <div class="pj rv"><div class="pj-n">003</div><div class="pj-title">Exam Logix</div><div class="pj-sub">Intelligent Examination &amp; Proctoring Platform</div><div class="pj-desc">AI-powered examination workflow that generates up to 200 syllabus-based MCQs in five minutes, with faculty approval, automated scoring, role-based access, and camera-based proctoring.</div><div class="pj-stk"><span class="st h">React</span><span class="st">TypeScript</span><span class="st">Vite</span><span class="st">Node.js</span><span class="st">Express</span><span class="st">MongoDB Atlas</span><span class="st">GroqAI</span><span class="st">Socket.IO</span></div><a href="https://github.com/kundanchaudhary07/Exam-Logix" target="_blank" rel="noopener noreferrer" class="pj-link">GitHub ↗</a></div>
       <div class="pj rv"><div class="pj-n">004</div><div class="pj-title">RELIC</div><div class="pj-sub">Risk Evaluation &amp; Location Intelligence for Cashpoints</div><div class="pj-desc">AI-assisted cybercrime investigation platform for organizing fraud cases, analyzing multi-hop money trails, evaluating risk, and identifying likely ATM cash-out locations with interactive geographic intelligence.</div><div class="pj-stk"><span class="st h">React</span><span class="st">TypeScript</span><span class="st">Vite</span><span class="st">Express</span><span class="st">Gemini AI</span><span class="st">Leaflet</span></div><a href="https://github.com/kundanchaudhary07/RELIC_FINAL" target="_blank" rel="noopener noreferrer" class="pj-link">GitHub ↗</a></div>
   </div>
 </section>
@@ -706,11 +764,42 @@ footer{padding:1.6rem 2rem;background:var(--bg2);border-top:1px solid var(--bdr)
   </div>
 </section>
 
-<!-- ACHIEVEMENTS -->
+<!-- ACTIVITY -->
 <section class="section" id="activity">
   <div class="sec-wrap">
     <div class="sec-head rv">
-      <span class="sec-eyebrow">07 · Milestones</span>
+      <span class="sec-eyebrow">07 · Consistent practice</span>
+      <h2 class="sec-title">Activity</h2>
+      <p class="sec-sub">Recent contribution and problem-solving activity.</p>
+    </div>
+    <div class="activity-grid">
+      <div class="activity-card rv">
+        <div class="activity-head">
+          <div class="activity-title">// GitHub Contributions</div>
+          <a href="https://github.com/kundanchaudhary07" target="_blank" rel="noopener noreferrer" class="activity-profile">kundanchaudhary07 ↗</a>
+        </div>
+        <div class="activity-chart github">
+          <img src="https://ghchart.rshah.org/4ade80/kundanchaudhary07" alt="GitHub contribution heatmap for kundanchaudhary07" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="activity-card rv">
+        <div class="activity-head">
+          <div class="activity-title">// LeetCode Activity</div>
+          <a href="https://leetcode.com/u/KD_Kundan/" target="_blank" rel="noopener noreferrer" class="activity-profile">KD_Kundan ↗</a>
+        </div>
+        <div class="activity-chart leetcode">
+          <img src="https://leetcard.jacoblin.cool/KD_Kundan?theme=dark&amp;font=Outfit&amp;ext=heatmap" alt="LeetCode statistics and activity heatmap for KD_Kundan" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="section" id="achievements">
+  <div class="sec-wrap">
+    <div class="sec-head rv">
+      <span class="sec-eyebrow">08 · Milestones</span>
       <h2 class="sec-title">Achievements</h2>
       <p class="sec-sub">Problem-solving and innovation milestones.</p>
     </div>
@@ -723,7 +812,7 @@ footer{padding:1.6rem 2rem;background:var(--bg2);border-top:1px solid var(--bdr)
 
 <!-- CONTACT -->
 <section class="section contact-section" id="contact">
-  <div class="ct-over">08 — Let's connect</div>
+  <div class="ct-over">09 — Let's connect</div>
   <div class="ct-head">
     <span class="out">LET'S</span>
     <span class="solid">WORK</span>
@@ -738,7 +827,7 @@ footer{padding:1.6rem 2rem;background:var(--bg2);border-top:1px solid var(--bdr)
 </section>
 
 <footer>
-  <span>Kundan Kumar Chaudhary · Software Developer · 2026</span>
+  <span>Kundan Kumar Chaudhary · Cloud &amp; DevOps Engineer · 2026</span>
 </footer>
 
 </div>
@@ -747,19 +836,35 @@ footer{padding:1.6rem 2rem;background:var(--bg2);border-top:1px solid var(--bdr)
 /* ── CURSOR ── */
 const cur=document.getElementById('cur'),outer=document.getElementById('cur-outer');
 let mx=0,my=0,ox=0,oy=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
-(function loop(){ox+=(mx-ox)*.11;oy+=(my-oy)*.11;outer.style.left=ox+'px';outer.style.top=oy+'px';requestAnimationFrame(loop);})();
+if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+  (function loop(){ox+=(mx-ox)*.11;oy+=(my-oy)*.11;outer.style.left=ox+'px';outer.style.top=oy+'px';requestAnimationFrame(loop);})();
+}
+
+/* ── MOBILE NAVIGATION ── */
+const navigation=document.querySelector('nav');
+const navToggle=document.getElementById('nav-toggle');
+function setNavigationOpen(open){
+  navigation.classList.toggle('nav-open',open);
+  navToggle.setAttribute('aria-expanded',String(open));
+  navToggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+}
+navToggle.addEventListener('click',()=>setNavigationOpen(navToggle.getAttribute('aria-expanded')!=='true'));
+document.querySelectorAll('nav a[href^="#"],nav .nav-cv').forEach(link=>link.addEventListener('click',()=>setNavigationOpen(false)));
+document.addEventListener('click',event=>{if(!navigation.contains(event.target))setNavigationOpen(false);});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')setNavigationOpen(false);});
+window.matchMedia('(min-width: 1025px)').addEventListener('change',()=>setNavigationOpen(false));
 
 /* ── INTRO ── */
 const LINES=[
-  {t:'Initializing development environment...', hi:false},
-  {t:'Starting Node.js server...',  hi:false},
-  {t:'Connecting to MongoDB cluster...',    hi:false},
-  {t:'Mounting REST API endpoints...',   hi:false},
-  {t:'Loading React components...',     hi:false},
-  {t:'Verifying dependencies...',     hi:false},
-  {t:'✓  System compiled successfully',   hi:true},
-  {t:'✓  Profile loaded.',           hi:true},
+  {t:'Loading cloud engineering portfolio...', hi:false},
+  {t:'Preparing AWS security project...', hi:false},
+  {t:'Loading deployment-risk analysis...', hi:false},
+  {t:'Preparing container and IaC projects...', hi:false},
+  {t:'Loading CI/CD and observability toolkit...', hi:false},
+  {t:'Preparing project case studies...', hi:false},
+  {t:'✓  Portfolio ready.', hi:true},
+  {t:'✓  Cloud & DevOps projects loaded.', hi:true},
 ];
 const linesEl=document.getElementById('intro-lines');
 const fillEl=document.getElementById('intro-fill');
@@ -768,38 +873,44 @@ const msgEl=document.getElementById('intro-msg');
 const introEl=document.getElementById('intro');
 const mainEl=document.getElementById('main');
 fillEl.style.transition='none';fillEl.style.width='0%';
+const prefersReducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let launched=false;
 function doLaunch(){
   if(launched)return;launched=true;
   fillEl.style.width='100%';pctEl.textContent='100%';
   introEl.style.transition='opacity .65s ease';introEl.style.opacity='0';
   mainEl.classList.add('on');
-  setTimeout(()=>{introEl.style.display='none';},700);
+  setTimeout(()=>{introEl.style.display='none';},prefersReducedMotion?0:700);
   const obs=new IntersectionObserver(entries=>{
     entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('in'),i*55);});
   },{threshold:.06});
   document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
 }
 function skipIntro(){doLaunch();}
-const START=performance.now(),DUR=1000;
-const bt=setInterval(()=>{
-  const f=Math.min((performance.now()-START)/DUR,1);
-  const p=Math.round(f*100);
-  fillEl.style.width=p+'%';pctEl.textContent=p+'%';
-  if(f>=1){clearInterval(bt);setTimeout(doLaunch,80);}
-},10);
-LINES.forEach((line,i)=>{
-  setTimeout(()=>{
-    const el=document.createElement('span');
-    el.className=line.hi?'hi':'';
-    el.textContent=line.hi?line.t:'·  '+line.t;
-    linesEl.appendChild(el);el.getBoundingClientRect();el.classList.add('on');
-    if(linesEl.children.length>6)linesEl.children[0].style.opacity='.08';
-    if(linesEl.children.length>9)linesEl.children[0].remove();
-    msgEl.textContent=line.t.replace(/^[·✓]\s+/,'');
-  },(i/(LINES.length-1))*850);
-});
-setTimeout(doLaunch,1200);
+if(prefersReducedMotion){
+  linesEl.textContent='Cloud & DevOps portfolio ready.';
+  doLaunch();
+}else{
+  const START=performance.now(),DUR=1000;
+  const bt=setInterval(()=>{
+    const f=Math.min((performance.now()-START)/DUR,1);
+    const p=Math.round(f*100);
+    fillEl.style.width=p+'%';pctEl.textContent=p+'%';
+    if(f>=1){clearInterval(bt);setTimeout(doLaunch,80);}
+  },10);
+  LINES.forEach((line,i)=>{
+    setTimeout(()=>{
+      const el=document.createElement('span');
+      el.className=line.hi?'hi':'';
+      el.textContent=line.hi?line.t:'·  '+line.t;
+      linesEl.appendChild(el);el.getBoundingClientRect();el.classList.add('on');
+      if(linesEl.children.length>6)linesEl.children[0].style.opacity='.08';
+      if(linesEl.children.length>9)linesEl.children[0].remove();
+      msgEl.textContent=line.t.replace(/^[·✓]\s+/,'');
+    },(i/(LINES.length-1))*850);
+  });
+  setTimeout(doLaunch,1200);
+}
 
 /* ── HACKER TERMINAL ── */
 const termBody=document.getElementById('term-body');
@@ -812,19 +923,18 @@ const SESSIONS=[
   {cls:'out',   t:'[+] Auditing security group inbound rules'},
   {cls:'hi',    t:'Cloud exposure scan complete.'},
   {cls:'prompt',t:'kundan@ubuntu:~$ '},
-  {cls:'cmd',   t:'npm run dev'},
-  {cls:'dim',   t:'> exam-logix@1.0.0 dev'},
-  {cls:'out',   t:'Starting examination platform...'},
-  {cls:'out',   t:'Question generation workflow ready'},
-  {cls:'out',   t:'Role-based access enabled'},
-  {cls:'hi',    t:'Development server ready.'},
+  {cls:'cmd',   t:'docker build -t infraflow-api .'},
+  {cls:'info',  t:'[*] Building deployment-risk API image...'},
+  {cls:'out',   t:'[+] Installing application dependencies'},
+  {cls:'out',   t:'[+] Packaging FastAPI service'},
+  {cls:'hi',    t:'Container image build complete.'},
   {cls:'prompt',t:'kundan@ubuntu:~$ '},
   {cls:'cmd',   t:'cat profile.json'},
   {cls:'out',   t:'{'},
   {cls:'out',   t:'  "name":     "Kundan Kumar Chaudhary",'},
-  {cls:'out',   t:'  "role":     "Computer Science Undergraduate",'},
-  {cls:'out',   t:'  "skills":   ["AWS","React.js","Node.js","C++"],'},
-  {cls:'hi',    t:'  "focus":    "Cloud Security & Software Development"'},
+  {cls:'out',   t:'  "role":     "Cloud & DevOps Engineer",'},
+  {cls:'out',   t:'  "skills":   ["AWS","Docker","Kubernetes","Terraform"],'},
+  {cls:'hi',    t:'  "focus":    "Cloud Infrastructure & Automation"'},
   {cls:'out',   t:'}'},
   {cls:'prompt',t:'kundan@ubuntu:~$ '},
   {cls:'cmd',   t:'echo "Build securely. Keep learning."'},
@@ -873,13 +983,21 @@ function runTerminal(){
   termBody.innerHTML='';si=0;ci=0;typing=false;
   setTimeout(typeChar,800);
 }
-setTimeout(runTerminal,1500);
+if(prefersReducedMotion){
+  termBody.textContent=SESSIONS.map(line=>line.t).join('\n');
+}else{
+  setTimeout(runTerminal,1500);
+}
 
 /* ── COUNTER ANIMATION ── */
 function animateCounter(el){
   const target=parseInt(el.dataset.count);
   const isDec=el.dataset.dec==='true';
   const suffix=el.dataset.suffix||'';
+  if(prefersReducedMotion){
+    el.textContent=(isDec?(target/100).toFixed(2):target)+suffix;
+    return;
+  }
   const dur=1800;const start=performance.now();
   function tick(now){
     const p=Math.min((now-start)/dur,1);
